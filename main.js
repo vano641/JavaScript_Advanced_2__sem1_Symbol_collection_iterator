@@ -1,32 +1,32 @@
-// Функция добавления метаданных к объектам:
-function addMetadata(book, metadataType, data) {
-    if (book[metadataType]) {
-        book[metadataType].push(data);
-    } else {
-        book[metadataType] = [data];
+// Массив книг:
+const books =[ 
+    {
+        title: "1984",
+        author: "Georg Orwell"
+    },
+    {
+        title: "Brave New World",
+        author: "Aldous Huxley"
+    },
+    {
+        title: "Fahrenheit 451",
+        author: "Ray Bradbury"
+    }
+];
+
+books[Symbol.iterator] = function () {
+    return {
+        current: 0,
+        to: this.length,
+        next() {
+            return this.current < this.to ? {done: false, value: books[this.current++]} : {done : true};
+        }
     }
 }
 
-// Функция для извлечения метаданных из объекта:
-function getMetadata(book, metadataType) {
-    return book[metadataType];
+for (let book of books) {
+    console.log(`Название: ${book.title}, Автор ${book.author}`);
+    // Название: 1984, Автор Georg Orwell
+    // Название: Brave New World, Автор Aldous Huxley
+    // Название: Fahrenheit 451, Автор Ray Bradbury
 }
-
-// Создание объекта книги и добавление метаданных:
-const book = {
-    title: "1984",
-    author: "Georg Orwell"
-};
-
-const reviewSymbol = Symbol('review');
-const ratingSymbol = Symbol('rating');
-const tagsSymbol = Symbol('tags');
-
-addMetadata(book, reviewSymbol, "Отличная книга о дистопии!");
-addMetadata(book, ratingSymbol, 5);
-addMetadata(book, tagsSymbol, "dystopia");
-
-// Вывод метаданных для книги
-console.log(getMetadata(book, reviewSymbol)); // ["Отличная книга о дистопии!"]
-console.log(getMetadata(book, ratingSymbol)); // 5
-console.log(getMetadata(book, tagsSymbol)); // "dystopia"
