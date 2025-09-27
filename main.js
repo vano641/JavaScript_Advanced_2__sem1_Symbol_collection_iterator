@@ -1,32 +1,14 @@
-// Массив книг:
-const books =[ 
-    {
-        title: "1984",
-        author: "Georg Orwell"
-    },
-    {
-        title: "Brave New World",
-        author: "Aldous Huxley"
-    },
-    {
-        title: "Fahrenheit 451",
-        author: "Ray Bradbury"
-    }
-];
+const divElements = document.querySelectorAll('div');
+const arrayFromDivEl = Array.from(divElements);
 
-books[Symbol.iterator] = function () {
-    return {
-        current: 0,
-        to: this.length,
-        next() {
-            return this.current < this.to ? {done: false, value: books[this.current++]} : {done : true};
-        }
-    }
+function filterArray(arrayFromDivEl) {
+    const arrayDataActive = arrayFromDivEl.filter((item) => item.hasAttribute('data-active'));
+    return arrayDataActive;
 }
 
-for (let book of books) {
-    console.log(`Название: ${book.title}, Автор ${book.author}`);
-    // Название: 1984, Автор Georg Orwell
-    // Название: Brave New World, Автор Aldous Huxley
-    // Название: Fahrenheit 451, Автор Ray Bradbury
-}
+filterArray(arrayFromDivEl).forEach(element => {
+    console.log(element);
+    //<div data-active="true">Element 2</div>
+    //<div data-active="true">Element 4</div>
+});
+
