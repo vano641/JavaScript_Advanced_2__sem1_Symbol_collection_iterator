@@ -1,14 +1,13 @@
-const divElements = document.querySelectorAll('div');
-const arrayFromDivEl = Array.from(divElements);
+const lessons = new Map(); // уроки и преподаватель
+lessons.set("Математика", "Смирнов");
+lessons.set("История", "Иванов");
 
-function filterArray(arrayFromDivEl) {
-    const arrayDataActive = arrayFromDivEl.filter((item) => item.hasAttribute('data-active'));
-    return arrayDataActive;
-}
+const ivanLessons = new Set();
+ivanLessons.add('Математика').add('История'); // уроки Ивана
 
-filterArray(arrayFromDivEl).forEach(element => {
-    console.log(element);
-    //<div data-active="true">Element 2</div>
-    //<div data-active="true">Element 4</div>
-});
+const students = new Map(); // уроки студентов
+students.set("Иван", ivanLessons); // у Ивана такие уроки
+
+console.log(`Преподаватель по Математике: ${lessons.get("Математика")}`); // Преподаватель по Математике: Смирнов
+console.log(`Уроки Ивана: ${[...students.get("Иван")]}`); // Уроки Ивана: Математика,История
 
